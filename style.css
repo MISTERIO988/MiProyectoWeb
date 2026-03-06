@@ -1,0 +1,134 @@
+/* Reseteo básico para que los bordes no rompan el diseño */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* ENCABEZAMIENTO */
+header {
+    background-color: #8f00a5; 
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+nav {
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff9800;
+}
+
+/* CONTENEDOR DE LAS 3 COLUMNAS */
+.contenedor-columnas {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px; /* Espacio entre columnas */
+}
+
+/* COLUMNAS LATERALES (Izquierda y Derecha) */
+.columna-lateral {
+    width: 25%;
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* CONTENIDO PRINCIPAL (Centro) */
+.contenido-principal {
+    width: 50%;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ESTILOS DE TABLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #ff9800;
+    color: white;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #000000;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+footer a {
+    color: #ff9800;
+}
+
+hr {
+    border: none; 
+    height: 3px; /* Controla el grosor de la línea */
+    background-color: #d32934; 
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO 
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Cambiamos la dirección para que las cajas se apilen hacia 
+    abajo en lugar de estar lado a lado */
+    .contenedor-columnas {
+        flex-direction: column;
+    }
+
+    /* Hacemos que la columna izquierda, el centro y la columna 
+    derecha ocupen el 100% de la pantalla */
+    .columna-lateral, 
+    .contenido-principal {
+        width: 100%;
+    }
+
+    /* Ajustamos el menú para que los enlaces bajen a otra línea 
+    si no caben en la pantalla */
+    nav {
+        flex-wrap: wrap; 
+    }
+    
+    nav a {
+        margin: 5px 10px;
+    }
+}
